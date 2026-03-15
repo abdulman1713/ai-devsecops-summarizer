@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Text Summarizer</title>
+<style>
+body { font-family: Arial; margin: 40px; }
+textarea { width: 500px; height: 150px; }
+button { padding: 10px 20px; margin-top: 10px; }
+#result { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+
+<body>
+
+<h2>AI Text Summarizer</h2>
+
+<textarea id="text" placeholder="Paste text to summarize..."></textarea>
+<br>
+<button onclick="summarize()">Summarize</button>
+
+<div id="result"></div>
+
+<script>
+async function summarize() {
+
+const text = document.getElementById("text").value;
+
+const response = await fetch("/summarize", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({ text: text })
+});
+
+const data = await response.json();
+
+document.getElementById("result").innerText = data.generated_text;
+}
+</script>
+
+</body>
+</html>
+
